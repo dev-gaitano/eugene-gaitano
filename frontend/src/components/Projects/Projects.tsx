@@ -32,11 +32,11 @@ const CARDS = [
     swipe: { x: "-120vw", y: "-8vh", rotation: -16 },
     link: "www.topbox-agency.vercel.app",
     linkScribble:
-      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png",
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795879134/sccribble-004_tch4sq.png",
     description:
       "An AI powered content management system to help teams create, organize, update, and publish digital content across multiple platforms",
     descriptionScribble:
-      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865745/sccribble-003_n8nm78.png",
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795879135/sccribble-005_bnemnl.png",
   },
   {
     id: "card-a",
@@ -45,11 +45,11 @@ const CARDS = [
     swipe: null,
     link: "www.wayalink.vercel.app",
     linkScribble:
-      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png",
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795881054/sccribble-008_kraexa.png",
     description:
       "A dual-interface logistics tracking system designed to improve end-to-end product visibility in fragmented supply chains. Built specifically for regions with low technology adoption",
     descriptionScribble:
-      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865745/sccribble-003_n8nm78.png",
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795880908/sccribble-006_oyl4xi.png",
   },
 ];
 

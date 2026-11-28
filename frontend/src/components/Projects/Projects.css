@@ -41,6 +41,13 @@
   transform: translate(-50%, -50%);
 }
 
+.project-card.card-c {
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
 /*Project link*/
 .project-link {
   display: none;
@@ -53,13 +60,13 @@
 }
 
 .project-link.card-a {
-  left: 264px;
-  top: 160px;
+  left: 344px;
+  bottom: 330px;
 }
 
 .project-link.card-b {
-  left: 264px;
-  top: 160px;
+  right: 220px;
+  top: 20px;
 }
 
 .project-link.card-c {
@@ -79,17 +86,14 @@
 }
 
 .project-link-scribble.card-a {
-  top: 120px;
-  left: 240px;
-  width: 480px;
-  transform: rotateZ(-25deg);
+  bottom: 0px;
+  left: 340px;
+  width: 380px;
 }
 
 .project-link-scribble.card-b {
-  top: 120px;
-  left: 240px;
-  width: 480px;
-  transform: rotateZ(-25deg);
+  right: 280px;
+  width: 360px;
 }
 
 .project-link-scribble.card-c {
@@ -111,13 +115,13 @@
 }
 
 .project-description.card-a {
-  bottom: 240px;
-  right: 160px;
+  top: 80px;
+  right: 88px;
 }
 
 .project-description.card-b {
-  bottom: 240px;
-  right: 160px;
+  bottom: 380px;
+  left: 180px;
 }
 
 .project-description.card-c {
@@ -137,28 +141,21 @@
 }
 
 .project-description-scribble.card-a {
-  bottom: 156px;
-  right: 240px;
-  width: 500px;
+  top: -80px;
+  right: 360px;
+  width: 400px;
 }
 
 .project-description-scribble.card-b {
-  bottom: 156px;
-  right: 240px;
-  width: 500px;
+  bottom: 80px;
+  left: 260px;
+  width: 380px;
 }
 
 .project-description-scribble.card-c {
   bottom: 156px;
   right: 240px;
   width: 500px;
-}
-
-.project-card.card-c {
-  z-index: 3;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
 }
 
 @media (max-width: 768px) {
