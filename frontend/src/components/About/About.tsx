@@ -15,6 +15,23 @@ function About({ className }: AboutProps) {
   return (
     <>
       <section id="about" className={`section about ${className}`}>
+        <div className="scribble-overlays-container">
+          {/*<p className="click-me-text">Click me</p>*/}
+          <img
+            className="click-me-text"
+            src="https://res.cloudinary.com/diwkfbsgv/image/upload/v1795861235/sccribble-text-003_qsxfbw.png"
+          />
+          <img
+            className="click-me-scribble"
+            src="https://res.cloudinary.com/diwkfbsgv/image/upload/v1795858290/arrow-002_ctsqx1.png"
+          />
+          {/*<p className="get-in-touch-text">GET IN TOUCH</p>*/}
+          <img
+            className="get-in-touch-scribble"
+            src="https://res.cloudinary.com/diwkfbsgv/image/upload/v1795860700/sccribble-text-001_fdrmwx.png"
+          />
+        </div>
+
         <div className="contact-container">
           <Canvas>
             <ambientLight intensity={1.0} />
