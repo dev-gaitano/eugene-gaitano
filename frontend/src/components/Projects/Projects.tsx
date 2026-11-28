@@ -17,18 +17,39 @@ const CARDS = [
     Component: ProjectCard02,
     rotationY: 2 * (Math.PI / 180),
     swipe: { x: "120vw", y: "-8vh", rotation: 16 },
+    link: "www.jasmijnschrofer.com",
+    linkScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png",
+    description:
+      "A portfolio website specifically designed to showcase the creative work of acclaimed film director Jasmijn Schrofer",
+    descriptionScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865745/sccribble-003_n8nm78.png",
   },
   {
     id: "card-b",
     Component: ProjectCard01,
     rotationY: -12 * (Math.PI / 180),
     swipe: { x: "-120vw", y: "-8vh", rotation: -16 },
+    link: "www.topbox-agency.vercel.app",
+    linkScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png",
+    description:
+      "An AI powered content management system to help teams create, organize, update, and publish digital content across multiple platforms",
+    descriptionScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865745/sccribble-003_n8nm78.png",
   },
   {
     id: "card-a",
     Component: ProjectCard,
     rotationY: 10 * (Math.PI / 180),
     swipe: null,
+    link: "www.wayalink.vercel.app",
+    linkScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png",
+    description:
+      "A dual-interface logistics tracking system designed to improve end-to-end product visibility in fragmented supply chains. Built specifically for regions with low technology adoption",
+    descriptionScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865745/sccribble-003_n8nm78.png",
   },
 ];
 
@@ -106,6 +127,13 @@ function Projects({ className }: ProjectsProps) {
   return (
     <>
       <section id="projects" className={`section projects ${className}`}>
+        <div className="scribble-overlays-container">
+          {/*<img
+            className="get-in-touch-scribble"
+            src="https://res.cloudinary.com/diwkfbsgv/image/upload/v1795860700/sccribble-text-001_fdrmwx.png"
+          />*/}
+        </div>
+
         {CARDS.map((card, index) => {
           const CardComponent = card.Component;
           const isActive = index === activeIndex;
@@ -117,6 +145,21 @@ function Projects({ className }: ProjectsProps) {
                 }`}
               onClick={handleCardClick(index)}
             >
+              {/* Project link */}
+              <a
+                className={`project-link ${card.id} ${isActive ? "active" : ""}`}
+                href={`https://${card.link}`}
+              >
+                {card.link}
+              </a>
+
+              {/* Project Link scribble */}
+              <img
+                className={`project-link-scribble ${card.id} ${isActive ? "active" : ""}`}
+                src={card.linkScribble}
+              />
+
+              {/* Project card */}
               <div
                 ref={(el) => {
                   cardRefs.current[index] = el;
@@ -136,6 +179,19 @@ function Projects({ className }: ProjectsProps) {
                   </Suspense>
                 </Canvas>
               </div>
+
+              {/* Project description */}
+              <p
+                className={`project-description ${card.id} ${isActive ? "active" : ""}`}
+              >
+                {card.description}
+              </p>
+
+              {/* Project description scribble */}
+              <img
+                className={`project-description-scribble ${card.id} ${isActive ? "active" : ""}`}
+                src={card.descriptionScribble}
+              />
             </article>
           );
         })}

@@ -7,7 +7,7 @@
 .project-card {
   position: absolute;
   height: 840px;
-  width: 720px;
+  width: 100%;
 }
 
 .project-card-inner {
@@ -23,21 +23,133 @@
   pointer-events: none;
 }
 
-.card-a {
+/* Cards */
+.project-card.card-a {
   z-index: 1;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-.card-b {
+.project-card.card-b {
   z-index: 2;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-.card-c {
+/*Project link*/
+.project-link {
+  display: none;
+  position: absolute;
+  color: inherit;
+}
+
+.project-link.active {
+  display: block;
+}
+
+.project-link.card-a {
+  left: 264px;
+  top: 160px;
+}
+
+.project-link.card-b {
+  left: 264px;
+  top: 160px;
+}
+
+.project-link.card-c {
+  left: 264px;
+  top: 160px;
+}
+
+/*Project link scribble*/
+.project-link-scribble {
+  display: none;
+  position: absolute;
+}
+
+.project-link-scribble.active {
+  display: block;
+}
+
+.project-link-scribble.card-a {
+  top: 120px;
+  left: 240px;
+  width: 480px;
+  transform: rotateZ(-25deg);
+}
+
+.project-link-scribble.card-b {
+  top: 120px;
+  left: 240px;
+  width: 480px;
+  transform: rotateZ(-25deg);
+}
+
+.project-link-scribble.card-c {
+  top: 120px;
+  left: 240px;
+  width: 480px;
+  transform: rotateZ(-25deg);
+}
+
+/*Project description*/
+.project-description {
+  display: none;
+  position: absolute;
+  width: 400px;
+}
+
+.project-description.active {
+  display: block;
+}
+
+.project-description.card-a {
+  bottom: 240px;
+  right: 160px;
+}
+
+.project-description.card-b {
+  bottom: 240px;
+  right: 160px;
+}
+
+.project-description.card-c {
+  bottom: 240px;
+  right: 160px;
+}
+
+/*Project description scribble */
+.project-description-scribble {
+  display: none;
+  position: absolute;
+}
+
+.project-description-scribble.active {
+  display: block;
+}
+
+.project-description-scribble.card-a {
+  bottom: 156px;
+  right: 240px;
+  width: 500px;
+}
+
+.project-description-scribble.card-b {
+  bottom: 156px;
+  right: 240px;
+  width: 500px;
+}
+
+.project-description-scribble.card-c {
+  bottom: 156px;
+  right: 240px;
+  width: 500px;
+}
+
+.project-card.card-c {
   z-index: 3;
   top: 50%;
   left: 50%;
@@ -52,4 +164,3 @@
     max-height: 110vw;
   }
 }
-
