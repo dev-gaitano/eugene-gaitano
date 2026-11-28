@@ -28,12 +28,6 @@ function Home() {
         start: "top top",
         end: "bottom bottom",
         scrub: true,
-        snap: {
-          snapTo: "labels",
-          duration: { min: 0.2, max: 3 },
-          delay: 0.2,
-          ease: "power1.inOut",
-        },
       },
     });
 
