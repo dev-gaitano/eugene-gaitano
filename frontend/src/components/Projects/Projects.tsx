@@ -143,12 +143,12 @@ function Projects({ className }: ProjectsProps) {
               key={card.id}
               className={`project-card ${card.id} ${isActive ? "active" : "inactive"
                 }`}
-              onClick={handleCardClick(index)}
             >
               {/* Project link */}
               <a
                 className={`project-link ${card.id} ${isActive ? "active" : ""}`}
                 href={`https://${card.link}`}
+                target="_blank"
               >
                 {card.link}
               </a>
@@ -165,6 +165,7 @@ function Projects({ className }: ProjectsProps) {
                   cardRefs.current[index] = el;
                 }}
                 className="project-card-inner"
+                onClick={handleCardClick(index)}
               >
                 <Canvas>
                   <ambientLight intensity={1.2} />

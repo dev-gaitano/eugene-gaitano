@@ -8,15 +8,18 @@
   position: absolute;
   height: 840px;
   width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .project-card-inner {
-  width: 100%;
+  width: 720px;
   height: 100%;
+  cursor: pointer;
 }
 
 .project-card.active {
-  cursor: pointer;
+  cursor: default;
 }
 
 .project-card.inactive {
@@ -68,6 +71,7 @@
 .project-link-scribble {
   display: none;
   position: absolute;
+  pointer-events: none;
 }
 
 .project-link-scribble.active {
@@ -125,6 +129,7 @@
 .project-description-scribble {
   display: none;
   position: absolute;
+  pointer-events: none;
 }
 
 .project-description-scribble.active {
