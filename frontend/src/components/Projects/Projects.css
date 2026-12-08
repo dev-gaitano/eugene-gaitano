@@ -4,8 +4,13 @@
   overflow: hidden;
 }
 
-.project-card {
+.project-card,
+.project-link,
+.project-description {
   position: absolute;
+}
+
+.project-card {
   height: 840px;
   width: 100%;
   display: flex;
@@ -26,7 +31,50 @@
   pointer-events: none;
 }
 
-/* Cards */
+.project-link.active,
+.project-description.active {
+  pointer-events: auto;
+}
+
+.project-link {
+  color: inherit;
+}
+
+.project-link:hover {
+  color: var(--primary);
+}
+
+.project-description {
+  width: 400px;
+}
+
+.project-link-scribble,
+.project-description-scribble {
+  position: absolute;
+  pointer-events: none;
+}
+
+.project-link,
+.project-description {
+  position: absolute;
+  color: inherit;
+}
+
+.project-link:hover {
+  color: var(--primary);
+}
+
+.project-description {
+  width: 400px;
+}
+
+.project-link-scribble,
+.project-description-scribble {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Project cards */
 .project-card.card-a {
   z-index: 1;
   top: 50%;
@@ -48,17 +96,7 @@
   transform: translate(-50%, -50%);
 }
 
-/*Project link*/
-.project-link {
-  display: none;
-  position: absolute;
-  color: inherit;
-}
-
-.project-link.active {
-  display: block;
-}
-
+/*Project links*/
 .project-link.card-a {
   left: 344px;
   bottom: 330px;
@@ -74,17 +112,7 @@
   top: 160px;
 }
 
-/*Project link scribble*/
-.project-link-scribble {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-}
-
-.project-link-scribble.active {
-  display: block;
-}
-
+/*Project link scribbles*/
 .project-link-scribble.card-a {
   bottom: 0px;
   left: 340px;
@@ -103,17 +131,7 @@
   transform: rotateZ(-25deg);
 }
 
-/*Project description*/
-.project-description {
-  display: none;
-  position: absolute;
-  width: 400px;
-}
-
-.project-description.active {
-  display: block;
-}
-
+/*Project descriptions*/
 .project-description.card-a {
   top: 80px;
   right: 88px;
@@ -129,17 +147,7 @@
   right: 160px;
 }
 
-/*Project description scribble */
-.project-description-scribble {
-  display: none;
-  position: absolute;
-  pointer-events: none;
-}
-
-.project-description-scribble.active {
-  display: block;
-}
-
+/*Project description scribbles */
 .project-description-scribble.card-a {
   top: -80px;
   right: 360px;

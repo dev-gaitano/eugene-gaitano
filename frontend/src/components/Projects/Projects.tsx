@@ -59,10 +59,14 @@ function Projects({ className }: ProjectsProps) {
 
   const { ref, isOnScreen } = useIsOnScreen<HTMLElement>();
 
+  // Set scale for mobile
   const isMobile = useIsMobile();
   const scale = isMobile ? 0.24 : 0.25;
 
+  // Set active card index
   const [activeIndex, setActiveIndex] = useState(0);
+  const [revealedIndex, SetRevealedIndex] = useState<number | null>(0);
+
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tweens = useRef<(gsap.core.Tween | null)[]>([]);
   const isAnimating = useRef(false);
@@ -98,10 +102,12 @@ function Projects({ className }: ProjectsProps) {
         onComplete: () => {
           isAnimating.current = false;
           setActiveIndex(index + 1);
+          SetRevealedIndex(index + 1);
         },
       });
     } else {
       isAnimating.current = true;
+      SetRevealedIndex(null);
 
       const swipedIndices = Array.from(
         { length: index },
@@ -124,34 +130,31 @@ function Projects({ className }: ProjectsProps) {
       gsap.delayedCall(totalDuration, () => {
         isAnimating.current = false;
         setActiveIndex(0);
+        SetRevealedIndex(0);
       });
     }
   };
 
   return (
     <>
-      <section id="projects" className={`section projects ${className}`}>
-        <div className="scribble-overlays-container">
-          {/*<img
-            className="get-in-touch-scribble"
-            src="https://res.cloudinary.com/diwkfbsgv/image/upload/v1795860700/sccribble-text-001_fdrmwx.png"
-          />*/}
-        </div>
-
+      <section
+        ref={ref}
+        id="projects"
+        className={`section projects ${className}`}
+      >
         {CARDS.map((card, index) => {
           const CardComponent = card.Component;
           const isActive = index === activeIndex;
+          const isShown = isOnScreen && index === revealedIndex;
 
           return (
             <article
-              ref={ref}
               key={card.id}
-              className={`project-card ${card.id} ${isActive ? "active" : "inactive"
-                }`}
+              className={`project-card ${card.id} ${isActive ? "active" : "inactive"}`}
             >
               {/* Project link */}
               <a
-                className={`project-link ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-left"}`}
+                className={`project-link ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-left"}`}
                 href={`https://${card.link}`}
                 target="_blank"
               >
@@ -160,7 +163,7 @@ function Projects({ className }: ProjectsProps) {
 
               {/* Project Link scribble */}
               <img
-                className={`project-link-scribble ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-left"}`}
+                className={`project-link-scribble ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-left"}`}
                 src={card.linkScribble}
               />
 
@@ -188,14 +191,14 @@ function Projects({ className }: ProjectsProps) {
 
               {/* Project description */}
               <p
-                className={`project-description ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-right"}`}
+                className={`project-description ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-right"}`}
               >
                 {card.description}
               </p>
 
               {/* Project description scribble */}
               <img
-                className={`project-description-scribble ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-right"}`}
+                className={`project-description-scribble ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-right"}`}
                 src={card.descriptionScribble}
               />
             </article>
