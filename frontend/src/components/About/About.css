@@ -29,26 +29,11 @@
   transform: rotateZ(-4deg);
 }
 
-/*.click-me-text {*/
-/*position: absolute;*/
-/*top: 168px;*/
-/*left: 196px;*/
-/*font-size: 20px;*/
-/*font-weight: 300;*/
-/*}*/
-
 .click-me-scribble {
   position: absolute;
   top: 160px;
   left: 20px;
   height: 264px;
-}
-
-.get-in-touch-text {
-  position: absolute;
-  bottom: 272px;
-  left: 760px;
-  font-size: 24px;
 }
 
 .get-in-touch-scribble {
