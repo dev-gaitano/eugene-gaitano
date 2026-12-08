@@ -7,28 +7,14 @@ export interface CardRotation {
   z: number;
 }
 
-// Desktop scroll rotation constants
-export const DESKTOP_ROTATION_START: CardRotation = {
+export const DESKTOP_ROTATION: CardRotation = {
   x: ROTATION_X,
   y: 12 * (Math.PI / 180),
-  z: 0 * (Math.PI / 180),
-};
-
-export const DESKTOP_ROTATION_END: CardRotation = {
-  x: 12 * (Math.PI / 180),
-  y: -62.5 * (Math.PI / 180),
-  z: 90 * (Math.PI / 180),
-};
-
-// Mobile scroll rotation constants
-export const MOBILE_ROTATION_START: CardRotation = {
-  x: ROTATION_X,
-  y: 0,
   z: 0,
 };
 
-export const MOBILE_ROTATION_END: CardRotation = {
-  x: Math.PI / 2.5,
+export const MOBILE_ROTATION: CardRotation = {
+  x: ROTATION_X,
   y: 0,
   z: 0,
 };

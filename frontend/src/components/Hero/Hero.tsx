@@ -3,6 +3,7 @@ import BubbleText from "../ui/BubbleText";
 import { Suspense } from "react";
 import "./Hero.css";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { useIsOnScreen } from "../../hooks/useOnScreen";
 
 const DESKTOP_BUBBLE_MODEL = "/portfolio_bubble_text_desktop.glb";
 const MOBILE_BUBBLE_MODEL = "/portfolio_bubble_text_mobile.glb";
@@ -13,14 +14,19 @@ interface HeroProps {
 }
 
 function Hero({ className, setIsLoaded }: HeroProps) {
+  const { ref, isOnScreen } = useIsOnScreen<HTMLDivElement>();
   const isMobile = useIsMobile();
   const scale = isMobile ? 1.0 : 0.65;
 
   return (
     <>
       <section id="hero" className={`section hero ${className}`}>
-        <div className="hero-content">
-          <h1>GAITANO'S</h1>
+        <div ref={ref} className="hero-content">
+          <h1
+            className={`hero-header ${isOnScreen ? "on-screen" : "off-screen-up"}`}
+          >
+            GAITANO'S
+          </h1>
           <div className="bubble-container">
             <Canvas>
               <Suspense fallback={null}>

@@ -22,6 +22,11 @@
   color: var(--primary);
 }
 
+.nav-link.current-page {
+  color: var(--primary);
+  font-weight: bold;
+}
+
 @media (max-width: 768px) {
   .navbar {
     left: 0;

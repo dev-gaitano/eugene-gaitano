@@ -1,3 +1,4 @@
+import { useIsOnScreen } from "../../hooks/useOnScreen";
 import "./ScrollIndicator.css";
 import { LONG_TICK_INDICES, SCROLL_POSITIONS } from "./scrollPositions";
 
@@ -7,8 +8,14 @@ interface ScrollIndicatorProps {
 }
 
 function ScrollIndicator({ children, className }: ScrollIndicatorProps) {
+  const { ref, isOnScreen } = useIsOnScreen<HTMLDivElement>();
+
   return (
-    <div className={className} aria-hidden="true">
+    <div
+      ref={ref}
+      className={`${className} ${isOnScreen ? "on-screen" : "off-screen-right"}`}
+      aria-hidden="true"
+    >
       {children}
       <div className="scroll-indicator-track">
         {SCROLL_POSITIONS.map((position, index) => (

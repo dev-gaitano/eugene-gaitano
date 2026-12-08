@@ -6,6 +6,7 @@ import ProjectCard01 from "../ui/ProjectCard01";
 import ProjectCard02 from "../ui/ProjectCard02";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { gsap } from "gsap";
+import { useIsOnScreen } from "../../hooks/useOnScreen";
 
 interface ProjectsProps {
   className: string;
@@ -17,27 +18,55 @@ const CARDS = [
     Component: ProjectCard02,
     rotationY: 2 * (Math.PI / 180),
     swipe: { x: "120vw", y: "-8vh", rotation: 16 },
+    link: "www.jasmijnschrofer.com",
+    linkScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png",
+    description:
+      "A portfolio website specifically designed to showcase the creative work of acclaimed film director Jasmijn Schrofer",
+    descriptionScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865745/sccribble-003_n8nm78.png",
   },
   {
     id: "card-b",
     Component: ProjectCard01,
     rotationY: -12 * (Math.PI / 180),
     swipe: { x: "-120vw", y: "-8vh", rotation: -16 },
+    link: "www.topbox-agency.vercel.app",
+    linkScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795879134/sccribble-004_tch4sq.png",
+    description:
+      "An AI powered content management system to help teams create, organize, update, and publish digital content across multiple platforms",
+    descriptionScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795879135/sccribble-005_bnemnl.png",
   },
   {
     id: "card-a",
     Component: ProjectCard,
     rotationY: 10 * (Math.PI / 180),
     swipe: null,
+    link: "www.wayalink.vercel.app",
+    linkScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795881054/sccribble-008_kraexa.png",
+    description:
+      "A dual-interface logistics tracking system designed to improve end-to-end product visibility in fragmented supply chains. Built specifically for regions with low technology adoption",
+    descriptionScribble:
+      "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795880908/sccribble-006_oyl4xi.png",
   },
 ];
 
 function Projects({ className }: ProjectsProps) {
   const rotationX = Math.PI / 2;
+
+  const { ref, isOnScreen } = useIsOnScreen<HTMLElement>();
+
+  // Set scale for mobile
   const isMobile = useIsMobile();
   const scale = isMobile ? 0.24 : 0.25;
 
+  // Set active card index
   const [activeIndex, setActiveIndex] = useState(0);
+  const [revealedIndex, SetRevealedIndex] = useState<number | null>(0);
+
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tweens = useRef<(gsap.core.Tween | null)[]>([]);
   const isAnimating = useRef(false);
@@ -73,10 +102,12 @@ function Projects({ className }: ProjectsProps) {
         onComplete: () => {
           isAnimating.current = false;
           setActiveIndex(index + 1);
+          SetRevealedIndex(index + 1);
         },
       });
     } else {
       isAnimating.current = true;
+      SetRevealedIndex(null);
 
       const swipedIndices = Array.from(
         { length: index },
@@ -99,29 +130,50 @@ function Projects({ className }: ProjectsProps) {
       gsap.delayedCall(totalDuration, () => {
         isAnimating.current = false;
         setActiveIndex(0);
+        SetRevealedIndex(0);
       });
     }
   };
 
   return (
     <>
-      <section id="projects" className={`section projects ${className}`}>
+      <section
+        ref={ref}
+        id="projects"
+        className={`section projects ${className}`}
+      >
         {CARDS.map((card, index) => {
           const CardComponent = card.Component;
           const isActive = index === activeIndex;
+          const isShown = isOnScreen && index === revealedIndex;
 
           return (
             <article
               key={card.id}
-              className={`project-card ${card.id} ${isActive ? "active" : "inactive"
-                }`}
-              onClick={handleCardClick(index)}
+              className={`project-card ${card.id} ${isActive ? "active" : "inactive"}`}
             >
+              {/* Project link */}
+              <a
+                className={`project-link ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-left"}`}
+                href={`https://${card.link}`}
+                target="_blank"
+              >
+                {card.link}
+              </a>
+
+              {/* Project Link scribble */}
+              <img
+                className={`project-link-scribble ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-left"}`}
+                src={card.linkScribble}
+              />
+
+              {/* Project card */}
               <div
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}
                 className="project-card-inner"
+                onClick={handleCardClick(index)}
               >
                 <Canvas>
                   <ambientLight intensity={1.2} />
@@ -136,6 +188,19 @@ function Projects({ className }: ProjectsProps) {
                   </Suspense>
                 </Canvas>
               </div>
+
+              {/* Project description */}
+              <p
+                className={`project-description ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-right"}`}
+              >
+                {card.description}
+              </p>
+
+              {/* Project description scribble */}
+              <img
+                className={`project-description-scribble ${card.id} ${isActive ? "active" : ""} ${isShown ? "on-screen" : "off-screen-right"}`}
+                src={card.descriptionScribble}
+              />
             </article>
           );
         })}

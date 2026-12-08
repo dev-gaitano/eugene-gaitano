@@ -4,44 +4,166 @@
   overflow: hidden;
 }
 
-.project-card {
+.project-card,
+.project-link,
+.project-description {
   position: absolute;
+}
+
+.project-card {
   height: 840px;
-  width: 720px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
 }
 
 .project-card-inner {
-  width: 100%;
+  width: 720px;
   height: 100%;
+  cursor: pointer;
 }
 
 .project-card.active {
-  cursor: pointer;
+  cursor: default;
 }
 
 .project-card.inactive {
   pointer-events: none;
 }
 
-.card-a {
+.project-link.active,
+.project-description.active {
+  pointer-events: auto;
+}
+
+.project-link {
+  color: inherit;
+}
+
+.project-link:hover {
+  color: var(--primary);
+}
+
+.project-description {
+  width: 400px;
+}
+
+.project-link-scribble,
+.project-description-scribble {
+  position: absolute;
+  pointer-events: none;
+}
+
+.project-link,
+.project-description {
+  position: absolute;
+  color: inherit;
+}
+
+.project-link:hover {
+  color: var(--primary);
+}
+
+.project-description {
+  width: 400px;
+}
+
+.project-link-scribble,
+.project-description-scribble {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Project cards */
+.project-card.card-a {
   z-index: 1;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-.card-b {
+.project-card.card-b {
   z-index: 2;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
 }
 
-.card-c {
+.project-card.card-c {
   z-index: 3;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+
+/*Project links*/
+.project-link.card-a {
+  left: 344px;
+  bottom: 330px;
+}
+
+.project-link.card-b {
+  right: 220px;
+  top: 20px;
+}
+
+.project-link.card-c {
+  left: 264px;
+  top: 160px;
+}
+
+/*Project link scribbles*/
+.project-link-scribble.card-a {
+  bottom: 0px;
+  left: 340px;
+  width: 380px;
+}
+
+.project-link-scribble.card-b {
+  right: 280px;
+  width: 360px;
+}
+
+.project-link-scribble.card-c {
+  top: 120px;
+  left: 240px;
+  width: 480px;
+  transform: rotateZ(-25deg);
+}
+
+/*Project descriptions*/
+.project-description.card-a {
+  top: 80px;
+  right: 88px;
+}
+
+.project-description.card-b {
+  bottom: 380px;
+  left: 180px;
+}
+
+.project-description.card-c {
+  bottom: 240px;
+  right: 160px;
+}
+
+/*Project description scribbles */
+.project-description-scribble.card-a {
+  top: -80px;
+  right: 360px;
+  width: 400px;
+}
+
+.project-description-scribble.card-b {
+  bottom: 80px;
+  left: 260px;
+  width: 380px;
+}
+
+.project-description-scribble.card-c {
+  bottom: 156px;
+  right: 240px;
+  width: 500px;
 }
 
 @media (max-width: 768px) {
@@ -52,4 +174,3 @@
     max-height: 110vw;
   }
 }
-
