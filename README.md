@@ -1,75 +1,141 @@
-# React + TypeScript + Vite
+<div align="center">
+    <img src="https://res.cloudinary.com/diwkfbsgv/image/upload/q_auto:eco,h_140/v1788087508/gaitano-logo-white_eyypki.png" alt="banner_img">
+</div>
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<a id="readme-top"></a>
 
-Currently, two official plugins are available:
+<br />
+<br />
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+<!-- TABLE OF CONTENTS -->
+<details>
+  <summary>Table of Contents</summary>
+  <ol>
+    <li>
+      <a href="#about-the-project">About The Project</a>
+      <ul>
+        <li><a href="project-structure">Project Structure</a></li>
+      </ul>
+    </li>
+    <li>
+      <a href="#getting-started">Getting Started</a>
+      <ul>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
+      </ul>
+    </li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ol>
+</details>
 
-## React Compiler
+<!-- ABOUT THE PROJECT -->
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## About The Project
 
-## Expanding the ESLint configuration
+A high-performance responsive personal portfolio featuring custom WebGL 3D canvas card objects, GSAP scroll triggers, and mobile touch interactions.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Project Link:
+[Eugene Gaitano Portfolio](https://eugene-gaitano.vercel.app)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Project Structure
 
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+eugene-gaitano/
+├── .git/                   # Git repository data
+├── public/                 # Static files
+├── src/                    # Source code
+│   ├── components/         # Reusable components
+│   │   ├── assets/         # Assets like images and icons
+│   │   ├── ui/             # UI components
+│   │   └── ...             # Other components
+│   ├── hooks/              # Custom hooks
+│   ├── lib/                # Library files
+│   ├── pages/              # Page components
+│   ├── types/              # Type definitions
+│   ├── App.tsx             # Main application component
+│   ├── index.css           # Global styles
+│   ├── main.tsx            # Entry point for the application
+│   └── vite-env.d.ts       # TypeScript environment definitions
+├── .gitignore              # Git ignore rules
+├── components.json         # Vite components configuration
+├── eslint.config.js        # ESLint configuration
+├── index.html              # Main HTML file
+├── package-lock.json       # Dependency lock file
+├── package.json            # Package configuration
+├── postcss.config.js       # PostCSS configuration
+├── README.md               # Project documentation
+├── LICENSE                 # Project license
+├── tailwind.config.ts      # Tailwind CSS configuration
+├── tsconfig.app.json       # TypeScript application configuration
+├── tsconfig.json           # TypeScript configuration
+├── tsconfig.node.json      # TypeScript Node configuration
+└── vite.config.ts          # Vite configuration
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+<!-- GETTING STARTED -->
+
+## Getting Started
+
+This is an example of how you may approach setting up your project locally. To get a local copy up and running follow these simple example steps.
+
+### Prerequisites
+
+To run you have to have the following requirements installed;
+
+- Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+
+### Installation
+
+Clone this repo and push changes.
+
+Follow these steps:
+
+```sh
+# Step 1: Clone the repository using the project's Git URL.
+git clone git@github.com:dev-gaitano/eugene-gaitano.git
+
+# Step 2: Navigate to the project directory.
+cd eugene-gaitano
+
+# Step 3: Navigate to the frontend directory.
+cd frontend
+
+# Step 4: Install the necessary dependencies.
+npm i
+
+# Step 4: Start the development server with auto-reloading and an instant preview.
+npm run dev
+```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+## Contact
+
+Eugene Gaitano - dev.gaitano@gmail.com
+
+<br />
+<br />
+
+<div align="center">
+    <a href="https://github.com/dev-gaitano/eugene-gaitano-frontend/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+    &middot;
+    <a href="https://github.com/dev-gaitano/eugene-gaitano-frontend/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+    &middot;
+    <a href="#readme-top">back to top</a>
+</div>
+
+<!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
+
+[contributors-shield]: https://img.shields.io/github/contributors/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
+[contributors-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
+[forks-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/network/members
+[stars-shield]: https://img.shields.io/github/stars/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
+[stars-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/stargazers
+[issues-shield]: https://img.shields.io/github/issues/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
+[issues-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/issues
+[license-shield]: https://img.shields.io/github/license/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
+[license-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/blob/main/LICENSE
