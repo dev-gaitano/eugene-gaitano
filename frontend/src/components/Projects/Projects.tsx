@@ -6,6 +6,7 @@ import ProjectCard01 from "../ui/ProjectCard01";
 import ProjectCard02 from "../ui/ProjectCard02";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { gsap } from "gsap";
+import { useIsOnScreen } from "../../hooks/useOnScreen";
 
 interface ProjectsProps {
   className: string;
@@ -55,6 +56,9 @@ const CARDS = [
 
 function Projects({ className }: ProjectsProps) {
   const rotationX = Math.PI / 2;
+
+  const { ref, isOnScreen } = useIsOnScreen<HTMLElement>();
+
   const isMobile = useIsMobile();
   const scale = isMobile ? 0.24 : 0.25;
 
@@ -140,13 +144,14 @@ function Projects({ className }: ProjectsProps) {
 
           return (
             <article
+              ref={ref}
               key={card.id}
               className={`project-card ${card.id} ${isActive ? "active" : "inactive"
                 }`}
             >
               {/* Project link */}
               <a
-                className={`project-link ${card.id} ${isActive ? "active" : ""}`}
+                className={`project-link ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-left"}`}
                 href={`https://${card.link}`}
                 target="_blank"
               >
@@ -155,7 +160,7 @@ function Projects({ className }: ProjectsProps) {
 
               {/* Project Link scribble */}
               <img
-                className={`project-link-scribble ${card.id} ${isActive ? "active" : ""}`}
+                className={`project-link-scribble ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-left"}`}
                 src={card.linkScribble}
               />
 
@@ -183,14 +188,14 @@ function Projects({ className }: ProjectsProps) {
 
               {/* Project description */}
               <p
-                className={`project-description ${card.id} ${isActive ? "active" : ""}`}
+                className={`project-description ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-right"}`}
               >
                 {card.description}
               </p>
 
               {/* Project description scribble */}
               <img
-                className={`project-description-scribble ${card.id} ${isActive ? "active" : ""}`}
+                className={`project-description-scribble ${card.id} ${isActive ? "active" : ""} ${isOnScreen ? "on-screen" : "off-screen-right"}`}
                 src={card.descriptionScribble}
               />
             </article>

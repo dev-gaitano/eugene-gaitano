@@ -3,6 +3,7 @@ import ContactCard from "../ui/ContactCard";
 import { Suspense } from "react";
 import "./About.css";
 import { useIsMobile } from "../../hooks/useIsMobile";
+import { useIsOnScreen } from "../../hooks/useOnScreen";
 
 interface AboutProps {
   className: string;
@@ -10,6 +11,7 @@ interface AboutProps {
 
 function About({ className }: AboutProps) {
   const isMobile = useIsMobile();
+  const { ref, isOnScreen } = useIsOnScreen<HTMLDivElement>();
   const scale = isMobile ? 0.28 : 0.18;
 
   function handleClick() {
@@ -44,8 +46,10 @@ function About({ className }: AboutProps) {
           </Canvas>
         </div>
 
-        <div className="about-me">
-          <div className="bio">
+        <div ref={ref} className="about-me">
+          <div
+            className={`bio ${isOnScreen ? "on-screen" : "off-screen-right"}`}
+          >
             <p>
               I'm Eugene Gaitano, a software developer based in Nairobi, Kenya.
               I build products end to end, from the backend logic to the
@@ -64,10 +68,26 @@ function About({ className }: AboutProps) {
             </p>
           </div>
           <div className="tech-stack">
-            <div className="tech-pill">Typescript</div>
-            <div className="tech-pill">Python</div>
-            <div className="tech-pill">PostgreSQL</div>
-            <div className="tech-pill">3D modelling</div>
+            <div
+              className={`tech-pill ${isOnScreen ? "on-screen" : "off-screen-down"}`}
+            >
+              Typescript
+            </div>
+            <div
+              className={`tech-pill ${isOnScreen ? "on-screen" : "off-screen-down"}`}
+            >
+              Python
+            </div>
+            <div
+              className={`tech-pill ${isOnScreen ? "on-screen" : "off-screen-down"}`}
+            >
+              PostgreSQL
+            </div>
+            <div
+              className={`tech-pill ${isOnScreen ? "on-screen" : "off-screen-down"}`}
+            >
+              3D modelling
+            </div>
           </div>
         </div>
       </section>
