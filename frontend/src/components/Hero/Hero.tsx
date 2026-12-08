@@ -22,7 +22,9 @@ function Hero({ className, setIsLoaded }: HeroProps) {
     <>
       <section id="hero" className={`section hero ${className}`}>
         <div ref={ref} className="hero-content">
-          <h1 className={`${isOnScreen ? "on-screen" : "off-screen-up"}`}>
+          <h1
+            className={`hero-header ${isOnScreen ? "on-screen" : "off-screen-up"}`}
+          >
             GAITANO'S
           </h1>
           <div className="bubble-container">
