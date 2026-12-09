@@ -14,7 +14,7 @@
     <li>
       <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="project-structure">Project Structure</a></li>
+        <li><a href="#project-structure">Project Structure</a></li>
       </ul>
     </li>
     <li>
@@ -107,7 +107,7 @@ cd frontend
 # Step 4: Install the necessary dependencies.
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 5: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
 
@@ -115,28 +115,26 @@ npm run dev
 
 ## Contact
 
-Eugene Gaitano - dev.gaitano@gmail.com
+Eugene Gaitano - eugenecampbellgaitano@gmail.com
 
 <br />
 <br />
 
 <div align="center">
-    <a href="https://github.com/dev-gaitano/eugene-gaitano-frontend/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
+    <a href="https://github.com/dev-gaitano/eugene-gaitano/issues/new?labels=bug&template=bug-report---.md">Report Bug</a>
     &middot;
-    <a href="https://github.com/dev-gaitano/eugene-gaitano-frontend/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
+    <a href="https://github.com/dev-gaitano/eugene-gaitano/issues/new?labels=enhancement&template=feature-request---.md">Request Feature</a>
     &middot;
     <a href="#readme-top">back to top</a>
 </div>
 
 <!-- https://www.markdownguide.org/basic-syntax/#reference-style-links -->
 
-[contributors-shield]: https://img.shields.io/github/contributors/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
-[contributors-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
-[forks-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/network/members
-[stars-shield]: https://img.shields.io/github/stars/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
-[stars-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/stargazers
-[issues-shield]: https://img.shields.io/github/issues/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
-[issues-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/issues
-[license-shield]: https://img.shields.io/github/license/dev-gaitano/eugene-gaitano-frontend.svg?style=for-the-badge
-[license-url]: https://github.com/dev-gaitano/eugene-gaitano-frontend/blob/main/LICENSE
+[contributors-shield]: https://img.shields.io/github/contributors/dev-gaitano/eugene-gaitano.svg?style=for-the-badge
+[contributors-url]: https://github.com/dev-gaitano/eugene-gaitano/graphs/contributors
+[forks-shield]: https://img.shields.io/github/forks/dev-gaitano/eugene-gaitano.svg?style=for-the-badge
+[forks-url]: https://github.com/dev-gaitano/eugene-gaitano/network/members
+[stars-shield]: https://img.shields.io/github/stars/dev-gaitano/eugene-gaitano.svg?style=for-the-badge
+[stars-url]: https://github.com/dev-gaitano/eugene-gaitano/stargazers
+[issues-shield]: https://img.shields.io/github/issues/dev-gaitano/eugene-gaitano.svg?style=for-the-badge
+[issues-url]: https://github.com/dev-gaitano/eugene-gaitano/issues
