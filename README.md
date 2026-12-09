@@ -42,35 +42,37 @@ Project Link:
 
 ```
 eugene-gaitano/
-├── .git/                   # Git repository data
-├── public/                 # Static files
-├── src/                    # Source code
-│   ├── components/         # Reusable components
-│   │   ├── assets/         # Assets like images and icons
-│   │   ├── ui/             # UI components
-│   │   └── ...             # Other components
-│   ├── hooks/              # Custom hooks
-│   ├── lib/                # Library files
-│   ├── pages/              # Page components
-│   ├── types/              # Type definitions
-│   ├── App.tsx             # Main application component
-│   ├── index.css           # Global styles
-│   ├── main.tsx            # Entry point for the application
-│   └── vite-env.d.ts       # TypeScript environment definitions
-├── .gitignore              # Git ignore rules
-├── components.json         # Vite components configuration
-├── eslint.config.js        # ESLint configuration
-├── index.html              # Main HTML file
-├── package-lock.json       # Dependency lock file
-├── package.json            # Package configuration
-├── postcss.config.js       # PostCSS configuration
-├── README.md               # Project documentation
-├── LICENSE                 # Project license
-├── tailwind.config.ts      # Tailwind CSS configuration
-├── tsconfig.app.json       # TypeScript application configuration
-├── tsconfig.json           # TypeScript configuration
-├── tsconfig.node.json      # TypeScript Node configuration
-└── vite.config.ts          # Vite configuration
+├── .git/                           # Git repository data
+├── frontend/                       # Frontend application
+│   ├── public/                     # Static assets and 3D models (.glb)
+│   ├── src/                        # Source code
+│   │   ├── assets/                 # Images and icons
+│   │   ├── components/             # Reusable components
+│   │   │   ├── About/              # About section
+│   │   │   ├── Footer/             # Footer component
+│   │   │   ├── Hero/               # Hero section
+│   │   │   ├── Navbar/             # Navigation bar
+│   │   │   ├── Projects/           # Projects showcase
+│   │   │   ├── ScrollIndicator/    # Scroll indicator and positions
+│   │   │   └── ui/                 # 3D canvas and UI components
+│   │   ├── hooks/                  # Custom hooks
+│   │   ├── pages/                  # Page components
+│   │   ├── shader/                 # GLSL vertex and fragment shaders
+│   │   ├── types/                  # Type definitions
+│   │   ├── App.tsx                 # Main application component
+│   │   ├── index.css               # Global styles
+│   │   ├── main.tsx                # Application entry point
+│   │   └── scene.ts                # Three.js scene setup
+│   ├── eslint.config.js            # ESLint configuration
+│   ├── index.html                  # Main HTML file
+│   ├── package-lock.json           # Dependency lock file
+│   ├── package.json                # Package configuration
+│   ├── tsconfig.app.json           # TypeScript application configuration
+│   ├── tsconfig.json               # TypeScript configuration
+│   ├── tsconfig.node.json          # TypeScript Node configuration
+│   └── vite.config.ts              # Vite configuration
+├── .gitignore                      # Git ignore rules
+└── README.md                       # Project documentation
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
