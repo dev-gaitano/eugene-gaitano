@@ -36,7 +36,7 @@ function About({ className }: AboutProps) {
           />
         </div>
 
-        <div className="contact-container">
+        <div className="about-contact-container">
           <Canvas onClick={handleClick}>
             <ambientLight intensity={1.0} />
             <directionalLight position={[2, 2, 4]} intensity={1.5} />

@@ -19,7 +19,19 @@
   width: 100%;
 }
 
+@media (max-width: 1440px) {
+  .bubble-container {
+    height: 296px;
+  }
+}
+
 @media (max-width: 768px) {
+  .bubble-container {
+    height: 480px;
+  }
+}
+
+@media (max-width: 428px) {
   .bubble-container {
     height: 280px;
   }
