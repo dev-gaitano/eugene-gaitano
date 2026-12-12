@@ -28,7 +28,11 @@ function About({ className }: AboutProps) {
           />
           <img
             className="click-me-scribble"
-            src="https://res.cloudinary.com/diwkfbsgv/image/upload/v1795858290/arrow-002_ctsqx1.png"
+            src={
+              isMobile
+                ? "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795865744/sccribble-002_kqgsxl.png"
+                : "https://res.cloudinary.com/diwkfbsgv/image/upload/v1795858290/arrow-002_ctsqx1.png"
+            }
           />
           <img
             className="get-in-touch-scribble"

@@ -159,3 +159,27 @@
     min-width: 120px;
   }
 }
+
+@media screen and (max-width: 428px) {
+  .click-me-text {
+    top: -124px;
+    left: 88px;
+    width: 200px;
+  }
+
+  .click-me-scribble {
+    top: -70px;
+    left: -60px;
+    transform: rotateZ(46deg);
+  }
+
+  .get-in-touch-scribble {
+    bottom: 372px;
+    left: 96px;
+    width: 300px;
+  }
+
+  .about-me {
+    width: 100%;
+  }
+}
