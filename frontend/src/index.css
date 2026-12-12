@@ -38,6 +38,10 @@ h2 {
   font-size: 28px;
 }
 
+li {
+  list-style: none;
+}
+
 .loading-screen {
   background-color: var(--black);
   display: flex;
