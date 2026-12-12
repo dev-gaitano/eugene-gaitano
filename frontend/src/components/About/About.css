@@ -121,8 +121,6 @@
   .click-me-text {
     top: 50px;
     left: 86px;
-    width: 268px;
-    transform: rotateZ(-4deg);
   }
 
   .click-me-scribble {
@@ -136,7 +134,6 @@
     bottom: 40px;
     left: 420px;
     width: 400px;
-    transform: rotateZ(6deg);
   }
 }
 
